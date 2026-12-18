@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795704355866,
+  "lastUpdate": 1797585538284,
   "repoUrl": "https://github.com/Widthdom/FolderDiffIL4DotNet",
   "entries": {
     "FolderDiffIL4DotNet Performance": [
@@ -2714,6 +2714,102 @@ window.BENCHMARK_DATA = {
             "value": 46389325.35151515,
             "unit": "ns",
             "range": "± 486230.12515492976"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "125688807+Widthdom@users.noreply.github.com",
+            "name": "Widthdom",
+            "username": "Widthdom"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "cd900847c1e244dd5227f7189525988902ab3808",
+          "message": "Merge pull request #367 from Widthdom/chore/remove-cdidx-search-policy\n\nRemove the cdidx code-search policy and command guards",
+          "timestamp": "2026-12-18T18:12:32+09:00",
+          "tree_id": "e63c6fd71dbe9e2e0a3b77a3ca6c951293fee291",
+          "url": "https://github.com/Widthdom/FolderDiffIL4DotNet/commit/cd900847c1e244dd5227f7189525988902ab3808"
+        },
+        "date": 1797585537815,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "FolderDiffIL4DotNet.Benchmarks.FolderDiffBenchmarks.EnumerateFiles_100",
+            "value": 25662.62935931866,
+            "unit": "ns",
+            "range": "± 117.87120418171848"
+          },
+          {
+            "name": "FolderDiffIL4DotNet.Benchmarks.FolderDiffBenchmarks.EnumerateFiles_1000",
+            "value": 245570.48701171874,
+            "unit": "ns",
+            "range": "± 884.1811179912117"
+          },
+          {
+            "name": "FolderDiffIL4DotNet.Benchmarks.FolderDiffBenchmarks.EnumerateFiles_10000",
+            "value": 2615644.76171875,
+            "unit": "ns",
+            "range": "± 5419.8179443720655"
+          },
+          {
+            "name": "FolderDiffIL4DotNet.Benchmarks.FolderDiffBenchmarks.HashCompare_SmallFile",
+            "value": 31238.34737141927,
+            "unit": "ns",
+            "range": "± 63.421603022391295"
+          },
+          {
+            "name": "FolderDiffIL4DotNet.Benchmarks.ILComparisonBenchmarks.Sanitize_ShortPath",
+            "value": 25.78883766531944,
+            "unit": "ns",
+            "range": "± 0.1488083551273198"
+          },
+          {
+            "name": "FolderDiffIL4DotNet.Benchmarks.ILComparisonBenchmarks.Sanitize_LongPath",
+            "value": 73.04307955900828,
+            "unit": "ns",
+            "range": "± 0.7183345343204101"
+          },
+          {
+            "name": "FolderDiffIL4DotNet.Benchmarks.ILComparisonBenchmarks.Sanitize_UnicodePath",
+            "value": 25.675031074455806,
+            "unit": "ns",
+            "range": "± 0.1993353073382257"
+          },
+          {
+            "name": "FolderDiffIL4DotNet.Benchmarks.ILComparisonBenchmarks.TextDiffer_IdenticalLargeFile",
+            "value": 4397670.871875,
+            "unit": "ns",
+            "range": "± 75795.25025258414"
+          },
+          {
+            "name": "FolderDiffIL4DotNet.Benchmarks.ILComparisonBenchmarks.TextDiffer_CompletelyDifferentSmallFiles",
+            "value": 100872.41158621652,
+            "unit": "ns",
+            "range": "± 368.74068661159185"
+          },
+          {
+            "name": "FolderDiffIL4DotNet.Benchmarks.TextDifferBenchmarks.SmallFile_5Changes",
+            "value": 2845.5833000909715,
+            "unit": "ns",
+            "range": "± 66.36889138083858"
+          },
+          {
+            "name": "FolderDiffIL4DotNet.Benchmarks.TextDifferBenchmarks.MediumFile_20Changes",
+            "value": 371665.80474262853,
+            "unit": "ns",
+            "range": "± 11251.913023764997"
+          },
+          {
+            "name": "FolderDiffIL4DotNet.Benchmarks.TextDifferBenchmarks.LargeFile_10Changes",
+            "value": 44469713.270833336,
+            "unit": "ns",
+            "range": "± 1346689.376299569"
           }
         ]
       }
