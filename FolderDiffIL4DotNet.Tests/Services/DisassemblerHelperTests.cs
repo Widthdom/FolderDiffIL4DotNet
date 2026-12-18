@@ -237,6 +237,69 @@ namespace FolderDiffIL4DotNet.Tests.Services
             }
         }
 
+        // ── ResolveLaunchFileName ─────────────────────────────────────────────
+
+        [Fact]
+        public void ResolveLaunchFileName_CommandNotFound_ReturnsCommandUnchanged()
+        {
+            // A command that PATH does not contain is launched by its name, as before
+            // PATH に存在しないコマンドは、従来どおり名前のまま起動する
+            var commandName = $"missing-cmd-{Guid.NewGuid():N}";
+            Assert.Equal(commandName, DisassemblerHelper.ResolveLaunchFileName(commandName));
+        }
+
+        [Fact]
+        public void ResolveLaunchFileName_CommandFoundInPath_ReturnsResolvedAbsolutePath()
+        {
+            // The PATH match is launched, so the tool that runs is the one version labels and cache fingerprints describe
+            // PATH で見つかった実行ファイルを起動し、バージョン表示やキャッシュの指紋が示すツールと実際に動くツールを一致させる
+            var tempDir = Path.Combine(Path.GetTempPath(), $"fdi4dn-{Guid.NewGuid():N}");
+            Directory.CreateDirectory(tempDir);
+            var commandName = $"test-cmd-{Guid.NewGuid():N}";
+            var commandFile = Path.Combine(tempDir, commandName);
+            File.WriteAllText(commandFile, "dummy");
+            var originalPath = Environment.GetEnvironmentVariable("PATH");
+            try
+            {
+                Environment.SetEnvironmentVariable("PATH", tempDir + Path.PathSeparator + originalPath);
+                Assert.Equal(Path.GetFullPath(commandFile), DisassemblerHelper.ResolveLaunchFileName(commandName));
+            }
+            finally
+            {
+                Environment.SetEnvironmentVariable("PATH", originalPath);
+                File.Delete(commandFile);
+                Directory.Delete(tempDir);
+            }
+        }
+
+        [Theory]
+        [InlineData(".cmd")]
+        [InlineData(".bat")]
+        [System.Runtime.Versioning.SupportedOSPlatform("windows")]
+        public void ResolveLaunchFileName_OnWindows_BatchFileMatch_ReturnsCommandUnchanged(string extension)
+        {
+            // A batch file match is not launched directly, because that behaves differently from launching the bare name
+            // バッチファイルを直接起動すると名前で起動した場合と挙動が変わるため、バッチファイルへの解決結果は使わない
+            if (!OperatingSystem.IsWindows()) return;
+            var tempDir = Path.Combine(Path.GetTempPath(), $"fdi4dn-{Guid.NewGuid():N}");
+            Directory.CreateDirectory(tempDir);
+            var commandName = $"test-cmd-{Guid.NewGuid():N}";
+            var commandFile = Path.Combine(tempDir, commandName + extension);
+            File.WriteAllText(commandFile, "@echo off");
+            var originalPath = Environment.GetEnvironmentVariable("PATH");
+            try
+            {
+                Environment.SetEnvironmentVariable("PATH", tempDir + Path.PathSeparator + originalPath);
+                Assert.Equal(commandName, DisassemblerHelper.ResolveLaunchFileName(commandName));
+            }
+            finally
+            {
+                Environment.SetEnvironmentVariable("PATH", originalPath);
+                File.Delete(commandFile);
+                Directory.Delete(tempDir);
+            }
+        }
+
         // ── EnumerateExecutableNames ──────────────────────────────────────────
 
         [Fact]

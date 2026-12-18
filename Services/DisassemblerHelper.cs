@@ -105,6 +105,32 @@ namespace FolderDiffIL4DotNet.Services
         }
 
         /// <summary>
+        /// Returns the file name to launch for <paramref name="command"/>: the executable that <see cref="ResolveExecutablePath"/> finds, or <paramref name="command"/> unchanged when none is found.
+        /// <see cref="System.Diagnostics.Process"/> searches its own executable's directory before <c>PATH</c> on Unix, so launching a bare name can run a different tool from the one that version labels and cache fingerprints describe.
+        /// On Windows, a <c>.cmd</c> or <c>.bat</c> match is not used, because starting a batch file directly behaves differently from starting the bare name.
+        /// <paramref name="command"/> を起動するときのファイル名を返します。<see cref="ResolveExecutablePath"/> が見つけた実行ファイル、見つからない場合は <paramref name="command"/> をそのまま返します。
+        /// Unix の <see cref="System.Diagnostics.Process"/> は <c>PATH</c> より先に自身の実行ファイルのディレクトリを探すため、名前だけで起動すると、バージョン表示やキャッシュの指紋が示すツールとは別のツールが動く場合があります。
+        /// Windows では、バッチファイルを直接起動すると名前で起動した場合と挙動が変わるため、<c>.cmd</c> と <c>.bat</c> への解決結果は使いません。
+        /// </summary>
+        internal static string ResolveLaunchFileName(string command)
+        {
+            var resolved = ResolveExecutablePath(command);
+            if (resolved == null)
+            {
+                return command;
+            }
+
+            var extension = Path.GetExtension(resolved);
+            if (string.Equals(extension, ".cmd", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(extension, ".bat", StringComparison.OrdinalIgnoreCase))
+            {
+                return command;
+            }
+
+            return resolved;
+        }
+
+        /// <summary>
         /// Probes all candidate disassemblers and returns their availability.
         /// Each unique tool name is probed once; duplicate candidates (e.g. <c>dotnet-ildasm</c>
         /// in PATH vs per-user tools directory) are collapsed into a single result.
@@ -144,7 +170,7 @@ namespace FolderDiffIL4DotNet.Services
 
                 var psi = new ProcessStartInfo
                 {
-                    FileName = candidate,
+                    FileName = ResolveLaunchFileName(candidate),
                     RedirectStandardOutput = true,
                     RedirectStandardError = true,
                     UseShellExecute = false,
