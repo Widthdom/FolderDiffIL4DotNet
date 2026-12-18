@@ -408,7 +408,12 @@ namespace FolderDiffIL4DotNet.Services
 
         /// <summary>
         /// Determines whether a line should be excluded from IL comparison.
+        /// Whitespace-only lines are always excluded: they are disassembler layout with no IL meaning,
+        /// and the IL cache round trip does not preserve a trailing empty line, so keeping them
+        /// would report identical assemblies as changed.
         /// IL 比較時に除外すべき行かを判定します。
+        /// 空白のみの行は常に除外します。逆アセンブラの体裁にすぎず IL としての意味を持たないうえ、
+        /// IL キャッシュの往復では末尾の空行が保持されないため、残すと同一アセンブリを変更ありと誤判定します。
         /// </summary>
         private static bool ShouldExcludeIlLine(
             string line,
@@ -418,6 +423,11 @@ namespace FolderDiffIL4DotNet.Services
             if (line is null)
             {
                 return false;
+            }
+
+            if (string.IsNullOrWhiteSpace(line))
+            {
+                return true;
             }
 
             if (!shouldIgnoreContainingStrings || ilIgnoreContainingStrings.Count == 0)
