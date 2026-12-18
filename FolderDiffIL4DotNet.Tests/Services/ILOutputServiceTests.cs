@@ -509,7 +509,7 @@ namespace FolderDiffIL4DotNet.Tests.Services
             Assert.NotNull(method);
             var result = (List<string>)method.Invoke(null, new object[] { ilText, true, ignoreStrings, Array.Empty<string>() });
 
-            Assert.Equal(new[] { "line1", "line3", "" }, result);
+            Assert.Equal(new[] { "line1", "line3" }, result);
         }
 
         [Fact]
@@ -1261,6 +1261,83 @@ namespace FolderDiffIL4DotNet.Tests.Services
             // 実際の内容が異なる行（空白だけでなく）は引き続き検出されるべき。
             var lines1 = new List<string> { "  call void Foo()" };
             var lines2 = new List<string> { "  call void Bar()" };
+            var result = ILOutputService.StreamingFilteredSequenceEqual(lines1, lines2, false, new List<string>(), Array.Empty<string>());
+            Assert.False(result);
+        }
+
+        // --- Blank-line exclusion tests / 空行除外テスト ---
+
+        [Theory]
+        [Trait("Category", "Unit")]
+        [InlineData("")]
+        [InlineData(" ")]
+        [InlineData("\t  ")]
+        public void ShouldExcludeIlLine_WhitespaceOnlyLine_AlwaysExcluded(string line)
+        {
+            // Whitespace-only lines carry no IL meaning, so they are excluded even without ignore settings.
+            // 空白のみの行は IL として意味を持たないため、無視設定がなくても除外されるべき。
+            Assert.True(InvokeShouldExcludeIlLine(line, shouldIgnoreContainingStrings: false, new List<string>()));
+        }
+
+        [Fact]
+        [Trait("Category", "Unit")]
+        public void StreamingFilteredSequenceEqual_TrailingBlankLineOnlyOnOneSide_ReturnsTrue()
+        {
+            // A trailing blank line present on only one side must not make identical IL differ.
+            // 片側だけにある末尾空行で、同一の IL が不一致にならないこと。
+            var lines1 = new List<string> { ".method public void Foo()", "{", "  ret", "}", "" };
+            var lines2 = new List<string> { ".method public void Foo()", "{", "  ret", "}" };
+            var result = ILOutputService.StreamingFilteredSequenceEqual(lines1, lines2, false, new List<string>(), Array.Empty<string>());
+            Assert.True(result);
+        }
+
+        [Fact]
+        [Trait("Category", "Unit")]
+        public void StreamingFilteredSequenceEqual_BlankLineCountDifferences_ReturnsTrue()
+        {
+            // Differences only in the number or placement of blank lines must be ignored.
+            // 空行の数や位置だけの違いは無視されるべき。
+            var lines1 = new List<string> { "", ".class Foo", "{", "", "", "}", "  " };
+            var lines2 = new List<string> { ".class Foo", "\t", "{", "}" };
+            var result = ILOutputService.StreamingFilteredSequenceEqual(lines1, lines2, false, new List<string>(), Array.Empty<string>());
+            Assert.True(result);
+        }
+
+        [Fact]
+        [Trait("Category", "Unit")]
+        public void StreamingFilteredSequenceEqual_IlCacheRoundTripDropsTrailingBlankLine_ReturnsTrue()
+        {
+            // A fresh disassembly keeps a trailing empty line, but the cache stores lines joined with '\n'
+            // and splits them again, which drops it. Comparing a fresh side with a cached side must still match.
+            // 新規の逆アセンブル結果は末尾の空行を保持するが、キャッシュは '\n' で結合して再分割するため失われる。
+            // 新規側とキャッシュ側を比較しても一致すること。
+            var freshLines = new List<string> { ".method public void Foo()", "{", "  ret", "}", "" };
+            var cachedLines = DotNetDisassembleService.SplitToLines(string.Join('\n', freshLines));
+            Assert.Equal(freshLines.Count - 1, cachedLines.Count);
+
+            var result = ILOutputService.StreamingFilteredSequenceEqual(freshLines, cachedLines, false, new List<string>(), Array.Empty<string>());
+            Assert.True(result);
+        }
+
+        [Fact]
+        [Trait("Category", "Unit")]
+        public void FilterIlLines_BlankLines_AreRemovedFromOutput()
+        {
+            // IL text output (and the report's inline diff built from it) must not contain blank lines.
+            // IL テキスト出力（およびそれを元にしたレポートのインライン差分）に空行が含まれないこと。
+            var lines = new List<string> { ".class Foo", "", "{", "   ", "}", "" };
+            var result = ILOutputService.FilterIlLines(lines, false, new List<string>(), Array.Empty<string>());
+            Assert.Equal(new[] { ".class Foo", "{", "}" }, result);
+        }
+
+        [Fact]
+        [Trait("Category", "Unit")]
+        public void StreamingFilteredSequenceEqual_ContentDiffAroundBlankLines_ReturnsFalse()
+        {
+            // Ignoring blank lines must not hide real content differences.
+            // 空行を無視しても実際の内容差分は検出されるべき。
+            var lines1 = new List<string> { "  call void Foo()", "" };
+            var lines2 = new List<string> { "", "  call void Bar()" };
             var result = ILOutputService.StreamingFilteredSequenceEqual(lines1, lines2, false, new List<string>(), Array.Empty<string>());
             Assert.False(result);
         }
