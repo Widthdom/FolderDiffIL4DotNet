@@ -84,12 +84,6 @@ Relevant documents:
 - Do not use `git add .` or `git add -A`.
 - Do not discard user changes that you did not make.
 
-### Code Search Policy
-
-Use `cdidx` ([Widthdom/CodeIndex](https://github.com/Widthdom/CodeIndex)) for repository search.
-Follow the MCP instructions and tool descriptions, or the CLI help and diagnostics, provided by `cdidx` itself.
-Do not use shell search or discovery commands for repository search.
-
 ### Security and Privacy
 
 - Do not paste private paths, proprietary binaries, customer reports, or exploit details into public issues.
@@ -203,12 +197,6 @@ dotnet test FolderDiffIL4DotNet.Tests/FolderDiffIL4DotNet.Tests.csproj --configu
 - `git add <file>` のように明示的に追加する。
 - `git add .` や `git add -A` は使わない。
 - 自分が変更していないユーザー作業は破棄しない。
-
-### コード検索ポリシー
-
-リポジトリ検索には `cdidx`（[Widthdom/CodeIndex](https://github.com/Widthdom/CodeIndex)）を使ってください。
-具体的な使い方は、`cdidx` 自身が提供する MCP の instructions と tool descriptions、または CLI の help と diagnostics に従ってください。
-リポジトリ検索にはシェルの検索・探索コマンドを使わないでください。
 
 ### セキュリティとプライバシー
 
