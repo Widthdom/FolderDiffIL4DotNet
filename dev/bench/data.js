@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797600725966,
+  "lastUpdate": 1797601107091,
   "repoUrl": "https://github.com/Widthdom/FolderDiffIL4DotNet",
   "entries": {
     "FolderDiffIL4DotNet Performance": [
@@ -2516,6 +2516,102 @@ window.BENCHMARK_DATA = {
             "value": 34145993.217777774,
             "unit": "ns",
             "range": "± 463066.34073918976"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "widthdom@gmail.com",
+            "name": "Widthdom",
+            "username": "Widthdom"
+          },
+          "committer": {
+            "email": "widthdom@gmail.com",
+            "name": "Widthdom",
+            "username": "Widthdom"
+          },
+          "distinct": true,
+          "id": "35474b8e397694b0435dba53bae4a379d7cdec51",
+          "message": "Bump version to 2.0.4",
+          "timestamp": "2026-12-18T22:30:25+09:00",
+          "tree_id": "a777ca16fc825fb25d913197200c0a22ba748d7c",
+          "url": "https://github.com/Widthdom/FolderDiffIL4DotNet/commit/35474b8e397694b0435dba53bae4a379d7cdec51"
+        },
+        "date": 1797601106601,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "FolderDiffIL4DotNet.Benchmarks.FolderDiffBenchmarks.EnumerateFiles_100",
+            "value": 56619.82430158342,
+            "unit": "ns",
+            "range": "± 182.18027696847042"
+          },
+          {
+            "name": "FolderDiffIL4DotNet.Benchmarks.FolderDiffBenchmarks.EnumerateFiles_1000",
+            "value": 515387.67222377233,
+            "unit": "ns",
+            "range": "± 1127.7224934159517"
+          },
+          {
+            "name": "FolderDiffIL4DotNet.Benchmarks.FolderDiffBenchmarks.EnumerateFiles_10000",
+            "value": 5337378.654166667,
+            "unit": "ns",
+            "range": "± 38995.29595899178"
+          },
+          {
+            "name": "FolderDiffIL4DotNet.Benchmarks.FolderDiffBenchmarks.HashCompare_SmallFile",
+            "value": 69500.95284598214,
+            "unit": "ns",
+            "range": "± 406.9088159549292"
+          },
+          {
+            "name": "FolderDiffIL4DotNet.Benchmarks.ILComparisonBenchmarks.Sanitize_ShortPath",
+            "value": 29.68804616133372,
+            "unit": "ns",
+            "range": "± 0.37736239974277586"
+          },
+          {
+            "name": "FolderDiffIL4DotNet.Benchmarks.ILComparisonBenchmarks.Sanitize_LongPath",
+            "value": 63.222144691149396,
+            "unit": "ns",
+            "range": "± 0.9847325330928736"
+          },
+          {
+            "name": "FolderDiffIL4DotNet.Benchmarks.ILComparisonBenchmarks.Sanitize_UnicodePath",
+            "value": 30.779187043507893,
+            "unit": "ns",
+            "range": "± 0.5154375200979409"
+          },
+          {
+            "name": "FolderDiffIL4DotNet.Benchmarks.ILComparisonBenchmarks.TextDiffer_IdenticalLargeFile",
+            "value": 5322389.735753677,
+            "unit": "ns",
+            "range": "± 107541.42954302646"
+          },
+          {
+            "name": "FolderDiffIL4DotNet.Benchmarks.ILComparisonBenchmarks.TextDiffer_CompletelyDifferentSmallFiles",
+            "value": 132330.21323242187,
+            "unit": "ns",
+            "range": "± 1418.8926630271394"
+          },
+          {
+            "name": "FolderDiffIL4DotNet.Benchmarks.TextDifferBenchmarks.SmallFile_5Changes",
+            "value": 2906.206392981789,
+            "unit": "ns",
+            "range": "± 68.48688729662094"
+          },
+          {
+            "name": "FolderDiffIL4DotNet.Benchmarks.TextDifferBenchmarks.MediumFile_20Changes",
+            "value": 277333.6201009115,
+            "unit": "ns",
+            "range": "± 5121.086775577388"
+          },
+          {
+            "name": "FolderDiffIL4DotNet.Benchmarks.TextDifferBenchmarks.LargeFile_10Changes",
+            "value": 34952221.80444445,
+            "unit": "ns",
+            "range": "± 466443.35576669156"
           }
         ]
       }
