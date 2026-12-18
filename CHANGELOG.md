@@ -18,6 +18,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - **AI-agent `cdidx` code-search policy and command guards** — Agents are no longer required to use `cdidx` for repository search or barred from shell search commands. Removed the rule from `AGENTS.md`, `CLAUDE.md`, and `AGENT_GUIDE.md` and the `cdidx` steps from the `.codex/workflows/` procedures, and deleted the guard that enforced it: the shared `.agent_harness/` command guard and its tests, the `.claude/hooks/` and `.codex/hooks/` wrappers, and `.claude/settings.json` (the `cdidx` MCP server registration and the shell-search deny list). No product behavior changes. Affected: `AGENTS.md`, `CLAUDE.md`, `AGENT_GUIDE.md`, `.codex/workflows/issue-fix.md`, `.codex/workflows/precommit.md`, `.codex/workflows/adversarial-review.md`.
 
+#### Fixed
+
+- **npm audit CI uses patched cross-spawn, minimatch, ws, and semver** — The npm audit gate began failing on newly published advisories in transitive Jest dependencies: `cross-spawn` (critical, `GHSA-ghv9-86vm-4v8m`, `GHSA-m6qr-m48x-3xhh`, `GHSA-w3gc-668g-rf8f`), `minimatch` (high, `GHSA-cf2h-pxjq-68xw`, `GHSA-c859-jr93-m5j4`, `GHSA-hqmv-qgp3-jx75`), and `ws` (high, `GHSA-37g9-w4hg-h9qr`), with `glob` and `test-exclude` reported as high through `minimatch`. Added overrides pinning `cross-spawn` to `7.1.2` and `ws` to `8.23.3`, raised the existing `minimatch` override from `11.0.4` to `11.0.18`, and pinned `semver` to `6.3.2` and `7.8.6` for the moderate `GHSA-rfgr-cjwv-66j6`. All overrides stay within the major version each dependent already uses, and no audit exception was added. Moderate `glob` advisories remain because their fixes need a new `glob` major version, and they do not block the gate. Affected: `package.json`, `package-lock.json`.
+- **NuGet audit CI uses patched System.Text.Json** — The NuGet audit gate began failing on the High `GHSA-jhxf-6qff-p2jg` and `GHSA-mr7c-36pq-2g89` (.NET denial of service) in `System.Text.Json` 10.0.14, which `Microsoft.Extensions.Configuration.Json` pulled in transitively. Updated `Microsoft.Extensions.Configuration` and `Microsoft.Extensions.Configuration.Json` from `10.0.14` to `10.0.16`, which resolves `System.Text.Json` 10.0.16. No audit exception was added. Affected: `FolderDiffIL4DotNet.csproj`.
+
 ### [2.0.3] - 2026-11-04
 
 #### Removed
@@ -1797,6 +1802,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 #### 削除
 
 - **AI エージェント向けの `cdidx` コード検索ポリシーとコマンドガード** — エージェントにリポジトリ検索で `cdidx` を使わせる規則と、シェルの検索コマンドを禁止する規則を廃止しました。`AGENTS.md`、`CLAUDE.md`、`AGENT_GUIDE.md` からこの規則を、`.codex/workflows/` の手順から `cdidx` の手順を削除しました。あわせて、規則を強制していたガードも削除しました。対象は、共通コマンドガード `.agent_harness/` とそのテスト、`.claude/hooks/` と `.codex/hooks/` のラッパー、`.claude/settings.json`（`cdidx` MCP サーバーの登録とシェル検索の禁止リスト）です。製品の挙動に変更はありません。対象: `AGENTS.md`, `CLAUDE.md`, `AGENT_GUIDE.md`, `.codex/workflows/issue-fix.md`, `.codex/workflows/precommit.md`, `.codex/workflows/adversarial-review.md`。
+
+#### 修正
+
+- **npm audit CI で修正版の cross-spawn、minimatch、ws、semver を使用** — Jest の推移的依存に新たに公開された脆弱性により、npm audit ゲートが失敗するようになっていました。対象は `cross-spawn`（critical、`GHSA-ghv9-86vm-4v8m`、`GHSA-m6qr-m48x-3xhh`、`GHSA-w3gc-668g-rf8f`）、`minimatch`（high、`GHSA-cf2h-pxjq-68xw`、`GHSA-c859-jr93-m5j4`、`GHSA-hqmv-qgp3-jx75`）、`ws`（high、`GHSA-37g9-w4hg-h9qr`）で、`glob` と `test-exclude` も `minimatch` 経由で high と判定されていました。`cross-spawn` を `7.1.2`、`ws` を `8.23.3` に固定する override を追加し、既存の `minimatch` の override を `11.0.4` から `11.0.18` に上げました。あわせて、moderate の `GHSA-rfgr-cjwv-66j6` に対応するため `semver` を `6.3.2` と `7.8.6` に固定しました。どの override も、各依存元が使っているメジャーバージョンの範囲内です。監査の例外は追加していません。`glob` の moderate の脆弱性は、修正に `glob` のメジャーバージョン更新が必要なため残していますが、ゲートは止めません。対象: `package.json`, `package-lock.json`。
+- **NuGet audit CI で修正版の System.Text.Json を使用** — `Microsoft.Extensions.Configuration.Json` 経由で推移的に入る `System.Text.Json` 10.0.14 に High の `GHSA-jhxf-6qff-p2jg` と `GHSA-mr7c-36pq-2g89`（.NET のサービス拒否）が公開され、NuGet 監査ゲートが失敗するようになっていました。`Microsoft.Extensions.Configuration` と `Microsoft.Extensions.Configuration.Json` を `10.0.14` から `10.0.16` に更新し、`System.Text.Json` 10.0.16 が解決されるようにしました。監査の例外は追加していません。対象: `FolderDiffIL4DotNet.csproj`。
 
 ### [2.0.3] - 2026-11-04
 
