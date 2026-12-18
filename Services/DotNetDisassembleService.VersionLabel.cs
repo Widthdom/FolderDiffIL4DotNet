@@ -249,7 +249,7 @@ namespace FolderDiffIL4DotNet.Services
             {
                 var processStartInfo = new ProcessStartInfo
                 {
-                    FileName = disassembleCommand,
+                    FileName = DisassemblerHelper.ResolveLaunchFileName(disassembleCommand),
                     RedirectStandardOutput = true,
                     RedirectStandardError = true,
                     UseShellExecute = false,
